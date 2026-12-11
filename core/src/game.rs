@@ -406,8 +406,8 @@ impl Game {
         )?;
         writeln!(out)?;
 
-        for index in 0..self.rounds as usize {
-            match self.results[index] {
+        for (index, result) in self.results[..self.rounds as usize].iter().enumerate() {
+            match result {
                 Some(result) => writeln!(out, "R{}: {}", index + 1, result)?,
                 None => writeln!(out, "R{}: not played", index + 1)?,
             }
